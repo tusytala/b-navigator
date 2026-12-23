@@ -1,0 +1,6 @@
+paginas/*
+imagenes/*
+datos/*
+!paginas/.gitkeep
+!imagenes/.gitkeep
+!datos/.gitkeep
