@@ -50,8 +50,8 @@ CALL NETINI
 REMM ===============================================
 REMM DIRECCION - pide la pagina a visitar
 REMM ===============================================
-REMM Etiqueta: marca el punto al que saltan GOTO y GOSUB
-@DIRECCION
+REMM Etiqueta - marca el punto al que saltan GOTO y GOSUB
+@DIRECCION:
 REMM Muestra texto en pantalla
 PRINT "NAVEGADOR DE TEXTO v3.30"
 REMM Muestra texto en pantalla
@@ -64,8 +64,8 @@ REMM Salta a otra parte del programa
 IF LEFT$(URL$, 4) = "http" THEN GOTO @IR
 REMM Guarda un valor en una variable
 URL$ = "http://" + URL$
-REMM Etiqueta: marca el punto al que saltan GOTO y GOSUB
-@IR
+REMM Etiqueta - marca el punto al que saltan GOTO y GOSUB
+@IR:
 REMM Llama a una subrutina y vuelve al terminar
 GOSUB @DESCARGA
 REMM Llama a una subrutina y vuelve al terminar
