@@ -17,6 +17,8 @@ CALL SPEED(100)
 REMM --- Datos del navegador ---
 REMM Reserva espacio para una tabla de datos
 DIM ENL$(100)
+REMM Lineas de la pagina para la vista GL
+DIM GLIN$(500)
 REMM Reserva espacio para una tabla de datos
 DIM HIST$(50)
 REMM Reserva espacio para una tabla de datos
@@ -53,7 +55,7 @@ REMM ===============================================
 REMM Etiqueta - marca el punto al que saltan GOTO y GOSUB
 @DIRECCION:
 REMM Muestra texto en pantalla
-PRINT "NAVEGADOR DE TEXTO v3.48"
+PRINT "NAVEGADOR DE TEXTO v3.52"
 REMM Muestra texto en pantalla
 PRINT "Inicio - buscador DuckDuckGo Lite (solo RETURN)"
 REMM Pide un dato al usuario y lo guarda
