@@ -2,17 +2,17 @@ REMM ===============================================
 REMM NAVEGADOR WEB DE TEXTO v3.30 - estilo Lynx
 REMM ===============================================
 
-REMM --- Velocidad - enteros y factor 5 ---
+REMM --- Velocidad - enteros y factor 100 ---
 REMM DEFINT hace enteras las variables sin sufijo
 REMM Las variables sin sufijo seran enteras, mas rapidas
 DEFINT A-Z
 REMM Permite archivos numerados hasta el 6
 REMM Permite tener abiertos varios archivos a la vez
 MAXFILES = 6
-REMM SPEED 5 es cinco veces la velocidad normal
+REMM SPEED 100 es el factor maximo documentado
 REMM SPEED 1 seria la normal y 0 detiene todo
 REMM Multiplica la velocidad de ejecucion
-CALL SPEED(5)
+CALL SPEED(100)
 
 REMM --- Datos del navegador ---
 REMM Reserva espacio para una tabla de datos
@@ -53,13 +53,13 @@ REMM ===============================================
 REMM Etiqueta - marca el punto al que saltan GOTO y GOSUB
 @DIRECCION:
 REMM Muestra texto en pantalla
-PRINT "NAVEGADOR DE TEXTO v3.30"
+PRINT "NAVEGADOR DE TEXTO v3.44"
 REMM Muestra texto en pantalla
-PRINT "Inicio: https://msxvr.com (solo RETURN)"
+PRINT "Inicio - buscador DuckDuckGo Lite (solo RETURN)"
 REMM Pide un dato al usuario y lo guarda
 INPUT "Direccion (URL)"; URL$
 REMM Solo hace lo siguiente si se cumple la condicion
-IF URL$ = "" THEN URL$ = "https://msxvr.com"
+IF URL$ = "" THEN GOSUB @BUSCADOR
 REMM Salta a otra parte del programa
 IF LEFT$(URL$, 4) = "http" THEN GOTO @IR
 REMM Guarda un valor en una variable
@@ -73,6 +73,27 @@ GOSUB @RENDER
 REMM Salta a otra parte del programa
 GOTO @CURSOR
 
+
+REMM Etiqueta - marca el punto al que saltan GOTO y GOSUB
+@BUSCADOR:
+REMM Pide las palabras a buscar en el buscador ligero
+INPUT "Buscar"; QB$
+REMM Empieza vacia la busqueda ya preparada
+QR$ = ""
+REMM Cambia cada espacio por un signo mas para la direccion
+FOR QI = 1 TO LEN(QB$)
+REMM Toma una letra de las palabras buscadas
+QC$ = MID$(QB$, QI, 1)
+REMM Si la letra es un espacio pone un signo mas
+IF QC$ = " " THEN QC$ = "+"
+REMM Anade la letra a la busqueda ya preparada
+QR$ = QR$ + QC$
+REMM Cierra el bucle FOR
+NEXT QI
+REMM Arma la direccion del buscador ligero con la busqueda
+URL$ = "https://lite.duckduckgo.com/lite/?q=" + QR$
+REMM Vuelve de la subrutina al punto de llamada
+RETURN
 
 REMM Une este modulo con el programa principal
 MERGE "DESCARGA.ASC"
