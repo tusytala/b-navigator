@@ -55,7 +55,7 @@ REMM ===============================================
 REMM Etiqueta - marca el punto al que saltan GOTO y GOSUB
 @DIRECCION:
 REMM Muestra texto en pantalla
-PRINT "NAVEGADOR DE TEXTO v3.52"
+PRINT "NAVEGADOR DE TEXTO v3.53"
 REMM Muestra texto en pantalla
 PRINT "Inicio - buscador DuckDuckGo Lite (solo RETURN)"
 REMM Pide un dato al usuario y lo guarda
