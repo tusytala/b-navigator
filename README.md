@@ -39,6 +39,19 @@ del MSXVR (curl no responde en VR-DOS):
 Para saber si estás dentro, busca `logout` o tu nombre de usuario en
 la página con la tecla `/`.
 
+
+## Entrar en otras webs con formulario de acceso
+
+`acceso-web.sh` es la versión genérica: en la shell de Linux pide la
+dirección de acceso, tu usuario y tu contraseña, recoge cookies y
+campos ocultos, envía el formulario y guarda la sesión en
+`datos/SESION.TXT` si la web usa `sid`.
+
+Sirve para webs con formulario clásico de usuario y contraseña, como
+el foro. Las que entran con Google, código por correo o doble factor
+necesitan un navegador de verdad o una clave de acceso propia; con
+curl no se puede.
+
 ## Qué hace
 
 - Muestra la página como texto, pantalla a pantalla, saltando scripts,
@@ -84,6 +97,7 @@ la página con la tecla `/`.
 - `CURSOR.ASC` — lista de enlaces, búsqueda, guardadas e historial.
 - `FAVORITOS.ASC` — guardar y elegir favoritos.
 - `acceso-foro.sh` — acceso al foro con curl en la shell de Linux.
+- `acceso-web.sh` — acceso genérico a webs con formulario clásico.
 - `paginas/`, `imagenes/`, `datos/` — carpetas de trabajo del programa.
 
 ## Notas
